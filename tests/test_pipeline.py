@@ -126,3 +126,17 @@ def test_avertissement_est_assemble_en_premier_sans_fausser_le_cer(
     }
     assert resultat.chapitres == [audio_reel]
     assert resultat.cer is resultat_cer
+
+
+def test_mp3_porte_le_nom_du_pdf(monkeypatch, tmp_path):
+    _preparer_pipeline(monkeypatch, tmp_path, "texte")
+    appels = {}
+
+    def faux_assembler(chapitres, sortie, liste):
+        appels["sortie"] = sortie
+        return sortie
+
+    monkeypatch.setattr(pipeline, "assembler", faux_assembler)
+    pipeline.executer("mon_rapport.pdf", dossier=tmp_path)
+
+    assert appels["sortie"].name == "mon_rapport.mp3"

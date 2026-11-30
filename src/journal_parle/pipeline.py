@@ -76,9 +76,10 @@ def executer(
     )
 
     avancer(0.85, "Assemblage du MP3 final")
+    nom_mp3 = Path(pdf).stem + ".mp3"
     mp3 = assembler(
         [avertissement] + audios,
-        dossier / "journal_parle.mp3",
+        dossier / nom_mp3,
         dossier / "chapitres.txt",
     )
 

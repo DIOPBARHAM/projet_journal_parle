@@ -72,8 +72,9 @@ requises et la disponibilité de FFmpeg.
   et exécuter les cellules. Un GPU est conseillé pour accélérer Whisper.
 - **Tests** : `python -m pytest tests/ -v`.
 
-Par défaut, les fichiers de sortie sont
-`outputs/pipeline/journal_parle.mp3` et `outputs/pipeline/chapitres.txt`.
+Par défaut, le fichier MP3 porte le nom du PDF source
+(`outputs/pipeline/<nom_du_pdf>.mp3`) ; la liste des chapitres est enregistrée
+dans `outputs/pipeline/chapitres.txt`.
 
 ## Mesure (CER)
 
